@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration | TechFest 2027</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/fx.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>TechFest 2027</h1>
+      <p>A sample college event with coding, design and idea-pitching contests. Choose an event to see details and register.</p>
+    </header>
+
+    <div id="events"></div>
+
+    <section id="detail" hidden>
+    <a href="#">← All events</a>
+    <h2 id="eventName"></h2>
+    <p id="about"></p>
+    <div id="timer"><p id="label"></p><div id="clock"></div></div>
+
+    <form id="regForm">
+      <label for="name">Participant Name</label>
+      <input type="text" id="name" name="name" required minlength="3" placeholder="Your full name">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required placeholder="you@example.com">
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" title="Enter 10 digits" placeholder="10-digit number">
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="dob" required>
+
+      <label for="category">Event Category</label>
+      <select id="category" name="category" required>
+        <option value="">-- Select an event --</option>
+      </select>
+
+      <label class="check">
+        <input type="checkbox" name="terms" required> I accept the event terms and conditions
+      </label>
+
+      <div class="buttons">
+        <button type="submit" id="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </div>
+      <p id="message" role="status"></p>
+    </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="../shared/fx.js"></script>
+</body>
+</html>
