@@ -1,0 +1,27 @@
+{
+  "name": "Nikhil Chandrakar",
+  "initials": "NC",
+  "titleLight": "NIKHIL",
+  "titleBold": "CHANDRAKAR",
+  "role": "B.Tech AI & ML Student | Aspiring Entrepreneur & Developer",
+  "tagline": "Decision decides destiny",
+  "photo": "assets/photo.jpeg",
+  "about": "I am a first-semester B.Tech student in Artificial Intelligence and Machine Learning at Rungta International Skills University. I build practical software solutions across Python and modern web technologies (HTML, CSS, JavaScript, and the DOM) while combining technical engineering with an entrepreneurial mindset.",
+  "leadership": ["Head Boy", "Discipline Incharge", "Scout Captain"],
+  "education": [
+    { "degree": "B.Tech in Artificial Intelligence & Machine Learning (AI & ML)", "institution": "Rungta International Skills University, Bhilai", "year": "2026 – 2030", "score": "ERP No: 00372 | 1st Semester" },
+    { "degree": "Schooling (Secondary & Senior Secondary)", "institution": "Chandroday Public School, Mahasamund", "year": "Completed", "score": "Leadership: Head Boy, Discipline Incharge & Scout Captain" }
+  ],
+  "projects": [
+    { "badge": "SIH Participation", "title": "BASE-07 Waterguard System", "tech": "HTML · JavaScript · IoT Concept", "description": "Participated in Smart India Hackathon (SIH) with the BASE-07 Waterguard System—a real-time water quality monitoring and purification dashboard concept designed for rural and mining-affected regions." },
+    { "badge": "Web App Concept", "title": "Univo", "tech": "Campus Connectivity · Directory", "description": "Campus connectivity and canteen directory web app concept aimed at helping students discover campus updates, services, and canteen menus in one place." }
+  ],
+  "skills": ["Python Programming", "HTML5 & Semantic Web", "CSS3, Flexbox & Grid", "JavaScript & DOM", "Git & GitHub Pages", "JSON & Fetch API"],
+  "contact": {
+    "phone": "+91 9201090489",
+    "email": "nikhilchandrakar148@gmail.com",
+    "location": "Durg / Mahasamund, Chhattisgarh, India",
+    "github": "https://github.com/nikhil2006r",
+    "githubHandle": "@nikhil2006r"
+  }
+}
