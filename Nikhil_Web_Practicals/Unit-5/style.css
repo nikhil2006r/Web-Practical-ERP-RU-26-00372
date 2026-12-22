@@ -1,0 +1,88 @@
+:root { --blue:#b0e0e6; --lav:#f4f0fb; --peach:#ffb997; --ink:#2f2a4a; --teal:#1f6674; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI', system-ui, sans-serif; color:var(--ink); background:var(--lav); line-height:1.7; overflow-x:hidden; }
+a { color:var(--teal); }
+
+#progress { position:fixed; top:0; left:0; height:4px; width:100%; transform:scaleX(0); transform-origin:left;
+            background:linear-gradient(90deg,var(--blue),var(--peach)); z-index:20; }
+
+/* floating colour clouds */
+.blobs { position:fixed; inset:0; z-index:-1; overflow:hidden; }
+.blobs i { position:absolute; width:55vmax; height:55vmax; border-radius:50%; opacity:.75; animation:float 16s ease-in-out infinite alternate; }
+.blobs i:nth-child(1) { background:radial-gradient(circle,var(--blue),transparent 65%); top:-20vmax; left:-15vmax; }
+.blobs i:nth-child(2) { background:radial-gradient(circle,var(--peach),transparent 65%); top:10vmax; right:-22vmax; animation-delay:-5s; }
+.blobs i:nth-child(3) { background:radial-gradient(circle,#d9ccf5,transparent 65%); bottom:-25vmax; left:20vw; animation-delay:-10s; }
+
+nav { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;
+      padding:12px 6vw; background:rgba(244,240,251,.75); backdrop-filter:blur(12px); }
+nav a { text-decoration:none; color:var(--ink); font-weight:600; margin-right:18px; }
+nav div a { display:inline-block; border-bottom:2px solid transparent; transition:.3s; }
+nav div a:hover { border-color:var(--peach); transform:translateY(-2px); }
+.logo { font-size:1.4rem; font-weight:800; }
+
+header { min-height:90vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:40px 16px; }
+header > * { animation:rise .9s ease both; }
+header > :nth-child(2) { animation-delay:.15s; }
+header > :nth-child(3) { animation-delay:.3s; }
+header > :nth-child(4) { animation-delay:.45s; }
+header > :nth-child(5) { animation-delay:.6s; }
+
+.avatar { position:relative; width:190px; height:190px; margin-bottom:26px; display:grid; place-items:center; font-size:3.4rem; font-weight:800; }
+.avatar::before { content:""; position:absolute; inset:-9px; border-radius:50%;
+      background:conic-gradient(var(--blue),#fff,var(--peach),#cdbdf2,var(--blue)); animation:spin 6s linear infinite; }
+.avatar span, .avatar img { position:absolute; inset:0; width:100%; height:100%; border-radius:50%; border:5px solid #fff; }
+.avatar span { display:grid; place-items:center; background:linear-gradient(135deg,var(--blue),#ffd5c0); }
+.avatar img { object-fit:cover; }
+
+h1 { font-size:clamp(2rem,7vw,4.6rem); line-height:1.15; letter-spacing:.06em; }
+h1 span { display:inline-block; font-weight:800; background:linear-gradient(90deg,#1f6674,#7b5ea7,#d9663a,#1f6674);
+      background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 7s linear infinite; }
+.role { font-size:clamp(1rem,2.5vw,1.25rem); font-weight:600; margin-top:10px; min-height:1.7em; }
+.tagline { font-style:italic; margin:8px 0 24px; }
+.btn { display:inline-block; margin:6px; padding:12px 28px; border-radius:40px; text-decoration:none; color:var(--ink); font-weight:700;
+      background:linear-gradient(90deg,#ffc3a0,var(--peach)); box-shadow:0 8px 20px rgba(217,102,58,.25); transition:.3s; }
+.btn.alt { background:var(--blue); }
+.btn:hover { transform:translateY(-4px) scale(1.04); box-shadow:0 14px 28px rgba(80,70,130,.3); }
+
+main { max-width:960px; margin:auto; padding:0 16px; }
+section { margin:56px 0; scroll-margin-top:90px; }
+#about, #contact { padding:30px; border-radius:24px; background:rgba(255,255,255,.7); box-shadow:0 16px 40px rgba(80,70,130,.12); }
+h2 { font-size:1.9rem; margin-bottom:18px; }
+h2::after { content:""; display:block; width:70px; height:5px; border-radius:5px; background:linear-gradient(90deg,var(--blue),var(--peach)); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:22px; }
+.card { padding:26px; border-radius:24px; background:rgba(255,255,255,.75); border:2px solid #fff;
+      box-shadow:0 16px 40px rgba(80,70,130,.12); transition:transform .3s, box-shadow .3s, opacity .8s; }
+.card:hover { transform:translateY(-8px); box-shadow:0 26px 55px rgba(80,70,130,.25); }
+.badge { display:inline-block; padding:3px 14px; border-radius:20px; background:#ffe0d0; font-size:.8rem; font-weight:700; margin-bottom:10px; }
+.sub { color:var(--teal); font-weight:600; }
+.chips { list-style:none; display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+.chips li { padding:8px 20px; border-radius:30px; background:var(--blue); font-weight:600; transition:transform .25s, background .25s, opacity .8s; }
+.chips li:hover { background:#ffc3a0; transform:translateY(-4px) rotate(-2deg); }
+.big li { padding:13px 24px; background:#fff; border:2px solid var(--blue); }
+#contact p { overflow-wrap:anywhere; }
+footer { text-align:center; padding:30px; }
+
+/* scroll reveal (only when JavaScript is on) */
+.js .reveal { opacity:0; translate:0 36px; transition:opacity .8s, translate .8s, transform .3s, box-shadow .3s; }
+.js .reveal.show { opacity:1; translate:0 0; }
+
+@keyframes float { to { transform:translate(8vw,6vh) scale(1.15); } }
+@keyframes rise  { from { opacity:0; transform:translateY(28px); } }
+@keyframes spin  { to { transform:rotate(360deg); } }
+@keyframes shine { to { background-position:-300% 0; } }
+
+@media (max-width:600px) { nav a { margin-right:10px; font-size:.9rem; } }
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  * { animation:none !important; transition:none !important; }
+  .js .reveal { opacity:1; translate:0 0; }
+}
+
+/* project details popup */
+#projectList .card { cursor:pointer; }
+dialog { margin:auto; width:min(640px,92vw); padding:28px; border:2px solid var(--blue); border-radius:24px; color:var(--ink); line-height:1.7; box-shadow:0 26px 55px rgba(80,70,130,.3); }
+dialog::backdrop { background:rgba(47,42,74,.5); backdrop-filter:blur(4px); }
+dialog p { margin:10px 0 18px; }
+dialog button { border:0; cursor:pointer; font:inherit; font-weight:700; }
+dialog ul { margin:0 0 18px 20px; }
